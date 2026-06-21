@@ -1,0 +1,28 @@
+Delivered-To: you@gmail.com
+Received: by 2002:a05:6602:1234:b0:7a1:abcd:ef01 with SMTP id abc123;
+        Thu, 20 Jun 2025 06:12:03 -0700 (PDT)
+X-Received: by 2002:a17:907:1234:b0:a1b:abcd:ef01 with SMTP id xyz789;
+        Thu, 20 Jun 2025 06:12:02 -0700 (PDT)
+Return-Path: <no-reply@google.com>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id abc-def-ghi
+        for <you@gmail.com>
+        (Google Transport Security);
+        Thu, 20 Jun 2025 06:12:02 -0700 (PDT)
+Received-SPF: pass (google.com: domain of no-reply@google.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20210112 header.b=AbCdEfGh;
+       spf=pass (google.com: domain of no-reply@google.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=no-reply@google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20210112;
+        h=mime-version:from:to:subject:date:message-id;
+        bh=AbCdEf1234567890==;
+        b=AbCdEfGhIjKlMnOpQrStUvWxYz1234567890==
+MIME-Version: 1.0
+From: Google Accounts <no-reply@google.com>
+Reply-To: no-reply@google.com
+Date: Thu, 20 Jun 2025 06:12:01 -0700
+Message-ID: <CAExample1234567890@mail.google.com>
+Subject: Security alert for your linked account
+To: you@gmail.com
+Content-Type: multipart/alternative; boundary="000000000000abc123"

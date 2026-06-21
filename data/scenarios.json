@@ -1,0 +1,95 @@
+{
+  "ddos": {
+    "name": "DDoS / SYN Flood Attack",
+    "description": "Network or service flooded with traffic (ICMP/SYN/HTTP) causing an outage.",
+    "cia_violated": ["Availability"],
+    "typical_iocs": [
+      "Massive ICMP/SYN/HTTP packet volume in network logs",
+      "Service response time degraded to zero or near-zero",
+      "CPU/bandwidth utilisation at or near 100% on affected servers",
+      "Large number of connections from a small set of source IPs or botnet ranges"
+    ],
+    "nist_csf_actions": {
+      "identify": "Map all public-facing services and their dependencies so you know what can be targeted.",
+      "protect": "Implement rate limiting, SYN cookies, and ICMP/UDP flood firewall rules in advance.",
+      "detect": "Set monitoring/SIEM alerts for abnormal traffic volume and connection-rate thresholds.",
+      "respond": "Block or null-route malicious source IPs, notify your ISP/hosting provider, switch to a backup connection or DDoS-mitigation service.",
+      "recover": "Restore services from a known-clean state, verify network stability, and review firewall/rate-limit rules."
+    }
+  },
+  "ransomware": {
+    "name": "Ransomware Infection",
+    "description": "Malicious software encrypts files and demands payment for the decryption key.",
+    "cia_violated": ["Availability", "Integrity"],
+    "typical_iocs": [
+      "Files suddenly renamed with unfamiliar extensions",
+      "Ransom note files appearing in multiple folders",
+      "Sudden spike in disk read/write activity",
+      "Shadow copies or backups unexpectedly deleted",
+      "Antivirus/EDR alerts for known ransomware signatures"
+    ],
+    "nist_csf_actions": {
+      "identify": "Maintain an inventory of critical systems and data, and know which backups protect them.",
+      "protect": "Keep offline/immutable backups, patch systems promptly, and restrict admin privileges.",
+      "detect": "Monitor for mass file-renaming patterns, unusual encryption activity, and known ransomware IoCs.",
+      "respond": "Isolate infected systems from the network immediately, do not pay the ransom, preserve evidence, and notify CERT-In/relevant authorities.",
+      "recover": "Restore from clean offline backups, rebuild compromised systems from trusted images, and verify integrity before reconnecting."
+    }
+  },
+  "phishing": {
+    "name": "Phishing Attack",
+    "description": "Deceptive email or message used to steal credentials or deliver malware.",
+    "cia_violated": ["Confidentiality"],
+    "typical_iocs": [
+      "Suspicious sender domain or spoofed display name",
+      "Links pointing to a different domain than displayed text",
+      "Unexpected attachments with executable or macro-enabled file types",
+      "Multiple employees reporting similar suspicious emails",
+      "Failed SPF/DKIM/DMARC authentication results"
+    ],
+    "nist_csf_actions": {
+      "identify": "Identify which accounts/data could be exposed if credentials from this email were compromised.",
+      "protect": "Enable multi-factor authentication, run phishing-awareness training, and deploy email filtering/authentication (SPF/DKIM/DMARC).",
+      "detect": "Use the Phishing Email Header Analyser (Module 3) and user reporting to catch suspicious emails early.",
+      "respond": "Reset credentials for any affected accounts, block the sender domain, and warn other potential targets.",
+      "recover": "Review account activity logs for unauthorised access, restore any affected data, and document lessons learned."
+    }
+  },
+  "data_breach": {
+    "name": "Data Breach",
+    "description": "Unauthorised access to or exfiltration of sensitive/confidential data.",
+    "cia_violated": ["Confidentiality"],
+    "typical_iocs": [
+      "Unusual outbound data transfer volumes",
+      "Access logs showing logins from unfamiliar locations or times",
+      "Unexpected database export or bulk query activity",
+      "Sensitive files accessed by accounts that don't normally use them",
+      "Data appearing on paste sites, dark web forums, or with a third party"
+    ],
+    "nist_csf_actions": {
+      "identify": "Classify and inventory sensitive data so you know what could be exposed and its impact.",
+      "protect": "Apply encryption at rest/in transit, least-privilege access controls, and data loss prevention tooling.",
+      "detect": "Monitor access logs and outbound traffic for anomalies indicating exfiltration.",
+      "respond": "Contain the breach by revoking compromised credentials/access, assess scope of data exposed, and meet legal notification obligations.",
+      "recover": "Rotate all affected credentials/keys, patch the root-cause vulnerability, and monitor for further misuse of the exposed data."
+    }
+  },
+  "syn_flood": {
+    "name": "SYN Flood Attack",
+    "description": "Attacker sends a flood of TCP SYN requests to exhaust server connection resources.",
+    "cia_violated": ["Availability"],
+    "typical_iocs": [
+      "Large number of half-open TCP connections in connection tables",
+      "Server connection queue exhausted, new legitimate connections refused",
+      "Spike in SYN packets from spoofed or distributed source IPs",
+      "Firewall/IDS logs showing repeated SYN without completing handshake"
+    ],
+    "nist_csf_actions": {
+      "identify": "Know your server's connection limits and which services are most exposed to SYN flooding.",
+      "protect": "Enable SYN cookies, reduce SYN-RECEIVED timeout, and use a firewall/load balancer with flood protection.",
+      "detect": "Alert on abnormal half-open connection counts and SYN-to-ACK ratios.",
+      "respond": "Apply rate limiting on the affected port, block offending source ranges, and engage your hosting provider/ISP if needed.",
+      "recover": "Confirm connection tables return to normal, review firewall rules, and document the attack timeline."
+    }
+  }
+}
